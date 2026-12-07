@@ -1,0 +1,93 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+}
+
+/* Full-screen flower canvas */
+#c {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: manipulation;
+}
+
+/* Floating pink music button */
+#musicButton {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+
+    width: 58px;
+    height: 58px;
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #ff69b4,
+        #e60073
+    );
+
+    color: white;
+    font-size: 27px;
+    font-weight: bold;
+
+    cursor: pointer;
+    z-index: 9999;
+
+    box-shadow:
+        0 0 12px #ff69b4,
+        0 0 25px rgba(255, 20, 147, 0.7);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Hover effect */
+#musicButton:hover {
+    transform: scale(1.12);
+}
+
+/* Glow while music is playing */
+#musicButton.playing {
+    animation: musicGlow 1.5s infinite alternate;
+}
+
+@keyframes musicGlow {
+    from {
+        box-shadow: 0 0 10px #ff69b4;
+        transform: scale(1);
+    }
+
+    to {
+        box-shadow: 0 0 30px #ff1493;
+        transform: scale(1.08);
+    }
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    #musicButton {
+        width: 52px;
+        height: 52px;
+
+        right: 16px;
+        bottom: 18px;
+
+        font-size: 24px;
+    }
+}

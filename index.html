@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Beautiful Lily Flower 🌸</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Original Flower Animation Canvas -->
+    <canvas id="c"></canvas>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" autoplay loop preload="auto">
+        <source src="./music/background.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating Music ON/OFF Button -->
+    <button
+        id="musicButton"
+        type="button"
+        aria-label="Turn music on"
+        title="Music ON/OFF">
+        ♪
+    </button>
+
+    <!-- Original Flower Animation -->
+    <script src="script.js"></script>
+
+    <!-- Music Controller -->
+    <script>
+        const music = document.getElementById("bgMusic");
+        const musicButton = document.getElementById("musicButton");
+
+        music.volume = 0.7;
+
+        // Update the music button appearance
+        function updateMusicButton() {
+            if (music.paused) {
+                musicButton.textContent = "♪";
+                musicButton.classList.remove("playing");
+                musicButton.setAttribute("aria-label", "Turn music on");
+            } else {
+                musicButton.textContent = "Ⅱ";
+                musicButton.classList.add("playing");
+                musicButton.setAttribute("aria-label", "Turn music off");
+            }
+        }
+
+        // Try to start music automatically
+        async function startMusic() {
+            try {
+                await music.play();
+                updateMusicButton();
+            } catch (error) {
+                console.log(
+                    "Autoplay blocked. Visitor can press the music button."
+                );
+                updateMusicButton();
+            }
+        }
+
+        // Attempt autoplay when the page loads
+        window.addEventListener("load", startMusic);
+
+        // Music ON/OFF button
+        musicButton.addEventListener("click", async function(event) {
+            event.stopPropagation();
+
+            if (music.paused) {
+                try {
+                    await music.play();
+                } catch (error) {
+                    console.log("Music playback error:", error);
+                }
+            } else {
+                music.pause();
+            }
+
+            updateMusicButton();
+        });
+
+        // Keep button synchronized with audio
+        music.addEventListener("play", updateMusicButton);
+        music.addEventListener("pause", updateMusicButton);
+    </script>
+
+</body>
+</html>
